@@ -1,0 +1,14 @@
+#!/bin/bash
+# Runs on the host agent before every step's command, after the aws-sm plugin
+# has exported the pipeline secret. Buildkite masks only the values of
+# variables whose names end in _SECRET, _TOKEN, _ACCESS_KEY and similar, so the
+# names below that miss those patterns would print in clear; every credential
+# the lanes receive is registered with the log redactor here. The step
+# containers never see the agent binary or its access token.
+set -u
+for name in GCP_CREDS GOOGLE_CREDENTIALS_BASE64 REDPANDA_LICENSE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY CONNECT_RPM_TOKEN; do
+  value="${!name:-}"
+  [ -n "$value" ] || continue
+  printf '%s' "$value" | buildkite-agent redactor add \
+    || echo "warning: redactor add failed; $name is not masked in this log"
+done
