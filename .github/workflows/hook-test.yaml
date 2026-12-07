@@ -1,0 +1,14 @@
+name: buildkite-hook-test
+on: [ pull_request ]
+
+jobs:
+  build:
+    name: Buildkite pre-command hook
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run the hook against a stub agent
+        run: tests/hooks/pre-command-test.sh

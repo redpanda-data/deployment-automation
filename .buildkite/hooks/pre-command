@@ -3,12 +3,31 @@
 # has exported the pipeline secret. Buildkite masks only the values of
 # variables whose names end in _SECRET, _TOKEN, _ACCESS_KEY and similar, so the
 # names below that miss those patterns would print in clear; every credential
-# the lanes receive is registered with the log redactor here. The step
-# containers never see the agent binary or its access token.
+# the lanes receive is registered with the log redactor here, and a GCP key
+# also in its decoded form, which is what Terraform and gcloud work with. A
+# registration that fails stops the job: a step must not run with a credential
+# unmasked. The step containers never see the agent binary or its access token.
 set -u
-for name in GCP_CREDS GOOGLE_CREDENTIALS_BASE64 REDPANDA_LICENSE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY CONNECT_RPM_TOKEN; do
+
+register() {
+  printf '%s' "$2" | buildkite-agent redactor add \
+    || { echo "error: redactor add failed for $1; refusing to run with it unmasked" >&2; exit 1; }
+}
+
+for name in GCP_CREDS GOOGLE_CREDENTIALS_BASE64 REDPANDA_LICENSE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
   value="${!name:-}"
   [ -n "$value" ] || continue
-  printf '%s' "$value" | buildkite-agent redactor add \
-    || echo "warning: redactor add failed; $name is not masked in this log"
+  register "$name" "$value"
+  case "$name" in GCP_CREDS|GOOGLE_CREDENTIALS_BASE64) ;; *) continue ;; esac
+  escaped_key=$(printf '%s' "$value" | base64 -d 2>/dev/null \
+    | sed -n 's/.*"private_key"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
+  if [ -z "$escaped_key" ]; then
+    echo "error: $name does not decode to JSON with a private_key" >&2
+    exit 1
+  fi
+  register "the private_key of $name" "$escaped_key"
+  while IFS= read -r line; do
+    case "$line" in ""|-----*) continue ;; esac
+    register "a private_key line of $name" "$line"
+  done < <(printf '%b' "$escaped_key")
 done
