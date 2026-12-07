@@ -14,15 +14,31 @@
       failed_when: "health_check.stdout != 'true'"
       changed_when: false
 
+    # The licence reaches rpk through a file, never argv: a command line shows
+    # in ps on the broker and in Ansible's own output on failure.
     - name: Set Redpanda license (string)
-      ansible.builtin.command: rpk cluster license set {{ redpanda_license }}
       run_once: true
-      changed_when: false
-      when:
-        - redpanda_license is defined
+      when: redpanda_license is defined
+      block:
+        - name: Write the license to a temp file
+          ansible.builtin.copy:
+            content: "{{ redpanda_license }}"
+            dest: /tmp/redpanda-license-{{ ansible_date_time.epoch }}
+            mode: "0600"
+          no_log: true
+          register: license_file
+        - name: Load the license
+          ansible.builtin.command: "{{ rpk_bin }} cluster license set --path {{ license_file.dest }}"
+          changed_when: false
+      always:
+        - name: Remove the license temp file
+          ansible.builtin.file:
+            path: "{{ license_file.dest }}"
+            state: absent
+          when: license_file is defined and license_file.dest is defined
 
     - name: Set Redpanda license (path)
-      ansible.builtin.command: rpk cluster license set --path {{ redpanda_license_path }}
+      ansible.builtin.command: "{{ rpk_bin }} cluster license set --path {{ redpanda_license_path }}"
       changed_when: false
       run_once: true
       when:
