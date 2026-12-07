@@ -1,0 +1,7 @@
+#!/bin/bash
+# Test double for the agent's redactor: appends each value it is asked to
+# redact to STUB_LOG, one per line, and fails when STUB_FAIL is set.
+[ "$1" = redactor ] && [ "$2" = add ] || { echo "unexpected: $*" >&2; exit 2; }
+[ -n "${STUB_FAIL:-}" ] && exit 1
+cat >> "$STUB_LOG"
+printf '\n' >> "$STUB_LOG"
