@@ -14,7 +14,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -34,7 +34,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -55,7 +55,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -76,7 +76,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -96,7 +96,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -116,7 +116,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -137,7 +137,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -158,7 +158,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -179,7 +179,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - GCP_CREDS
             - BASELINE_COLLECTION_REF
@@ -197,7 +197,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           pre-exit: task infra:gcp:destroy
           environment:
             - GCP_CREDS
@@ -217,7 +217,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - GCP_CREDS
             - BASELINE_COLLECTION_REF
@@ -235,7 +235,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - GCP_CREDS
             - REDPANDA_LICENSE
@@ -254,7 +254,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -275,7 +275,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -296,7 +296,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -317,7 +317,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -337,7 +337,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - AWS_ACCESS_KEY_ID
             - AWS_SECRET_ACCESS_KEY
@@ -369,7 +369,7 @@ steps:
             - json-key: .
               secret-id: sdlc/prod/buildkite/deployment_automation
       - docker#v5.8.0:
-          image: glrp/atgt:v1.0.10
+          image: glrp/atgt:v1.0.11
           environment:
             - GCP_CREDS
             - GOOGLE_CREDENTIALS_BASE64
