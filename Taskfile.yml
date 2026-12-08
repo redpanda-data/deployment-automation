@@ -50,6 +50,15 @@ vars:
   NUM_NODES: '{{.NUM_NODES | default "3"}}'
 
   # Feature Flags
+  # Local debugging only. The CI lanes run with these defaults, which keep
+  # broker configuration and client traffic out of the job log.
+  REDPANDA_BROKER_NO_LOG: '{{.REDPANDA_BROKER_NO_LOG | default "true"}}'
+  RPK_DEBUG: '{{.RPK_DEBUG | default "false"}}'
+  HTTP_DEBUG: '{{.HTTP_DEBUG | default "false"}}'
+  # The flag every rpk and curl probe carries; empty unless the switch above is on.
+  RPK_V: '{{if eq .RPK_DEBUG "true"}}-v{{end}}'
+  CURL_V: '{{if eq .HTTP_DEBUG "true"}}-v{{end}}'
+
   ENABLE_MONITORING: '{{.ENABLE_MONITORING | default "true"}}'
   TIERED_STORAGE_ENABLED: '{{.TIERED_STORAGE_ENABLED | default "false"}}'
   ALLOW_FORCE_DESTROY: '{{.ALLOW_FORCE_DESTROY | default "true"}}'
