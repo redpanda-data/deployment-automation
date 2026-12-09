@@ -78,7 +78,7 @@ vars:
   LINUX_RPK: "https://github.com/redpanda-data/redpanda/releases/latest/download/rpk-linux-amd64.zip"
 
   # Terraform
-  TERRAFORM_VERSION: "1.7.4"
+  TERRAFORM_VERSION: "1.16.7"
   TERRAFORM_INSTALL_DIR: '{{.ARTIFACT_DIR}}/terraform/{{.TERRAFORM_VERSION}}'
 
   # Ansible paths

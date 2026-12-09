@@ -13,7 +13,7 @@ image=${1:?usage: $0 <image> [platform]}
 platform=${2:-linux/amd64}
 
 ANSIBLE_CORE_SERIES=2.20.
-TERRAFORM_VERSION=1.7.4
+TERRAFORM_VERSION=1.16.7
 TASK_VERSION=3.21.0
 GO_VERSION=1.23.5
 
