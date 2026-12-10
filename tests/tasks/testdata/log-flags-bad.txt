@@ -1,0 +1,8 @@
+rpk: rpk cluster info -v
+rpk: {{.RPK_PATH}} topic list -vv --brokers x
+rpk: ssh host 'rpk cluster health --verbose'
+rpk: rpk --verbose cluster info
+curl: curl -v https://x
+curl: curl -svv https://x
+curl: curl --verbose https://x
+curl: curl -sv https://x
