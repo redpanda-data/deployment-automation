@@ -1,0 +1,39 @@
+name: repo-tests
+on: [ pull_request ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Repository tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The tests under tests/tasks parse the task files, so they need the
+      # same tool the lanes use. Pinned release, checked against its published
+      # sha256, installed on the job's own PATH.
+      - name: Install go-task
+        env:
+          TASK_VERSION: v3.55.0
+          TASK_SHA256: 82ed42072d958476ee5da1619366bcc6bff06cc567eb1403e83be3b03a21dd03
+        run: |
+          set -eu
+          curl -fsSL -o "$RUNNER_TEMP/task.tar.gz" "https://github.com/go-task/task/releases/download/$TASK_VERSION/task_linux_amd64.tar.gz"
+          echo "$TASK_SHA256  $RUNNER_TEMP/task.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/task.tar.gz" -C "$RUNNER_TEMP/bin" task
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # Every script runs even after one fails, so one red check shows them all.
+      - name: Run every tests/*/*-test.sh
+        run: |
+          set -u
+          rc=0
+          for t in tests/*/*-test.sh; do echo "== $t"; "$t" || rc=1; done
+          exit $rc
