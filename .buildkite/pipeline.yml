@@ -1,6 +1,7 @@
 agents:
   queue: "k8s-m6ixlarge"
 
+
 steps:
   - label: aws ubuntu
     key: aws-up-ubuntu
@@ -20,8 +21,30 @@ steps:
             - AWS_SECRET_ACCESS_KEY
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
+  - label: aws ubuntu sasl
+    key: aws-up-ubuntu-sasl
+    concurrency_group: aws-ub
+    concurrency: 1
+    timeout_in_minutes: 120
+    command: DEPLOYMENT_ID=ci-sa-ub-`tr -dc a-z0-9 </dev/urandom | head -c 4` DISTRO=ubuntu-focal task ci:aws:rp:sasl
+    plugins:
+      - seek-oss/aws-sm#v2.3.2:
+          json-to-env:
+            - json-key: .
+              secret-id: sdlc/prod/buildkite/deployment_automation
+      - docker#v5.8.0:
+          image: glrp/atgt:latest
+          environment:
+            - AWS_ACCESS_KEY_ID
+            - AWS_SECRET_ACCESS_KEY
+            - AWS_DEFAULT_REGION
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
   - label: aws ubuntu tiered
     key: aws-up-ubuntu-tiered
     concurrency_group: aws-ub
@@ -41,7 +64,9 @@ steps:
             - REDPANDA_LICENSE
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: aws ubuntu tiered large
     key: aws-up-ubuntu-ts-large
@@ -62,7 +87,9 @@ steps:
             - REDPANDA_LICENSE
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: aws fedora
     key: aws-up-fedora
@@ -82,7 +109,9 @@ steps:
             - AWS_SECRET_ACCESS_KEY
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: aws fedora connect
     key: aws-up-fed-con
@@ -102,7 +131,9 @@ steps:
             - AWS_SECRET_ACCESS_KEY
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: aws fedora tiered
     key: aws-up-fedora-tiered
@@ -123,7 +154,9 @@ steps:
             - REDPANDA_LICENSE
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: aws fedora tiered connect
     key: aws-up-fed-cts
@@ -144,7 +177,9 @@ steps:
             - AWS_DEFAULT_REGION
             - REDPANDA_LICENSE
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: aws fedora tiered large
     key: aws-up-fedora-ts-large
@@ -165,7 +200,9 @@ steps:
             - REDPANDA_LICENSE
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: gcp ubuntu basic
     key: gcp-up-ubuntu
@@ -183,7 +220,9 @@ steps:
           environment:
             - GCP_CREDS
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: gcp ubuntu tiered
     key: gcp-up-ubuntu-tiered
@@ -203,7 +242,9 @@ steps:
             - GCP_CREDS
             - REDPANDA_LICENSE
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: gcp fedora basic
     key: gcp-up-fedora
@@ -221,7 +262,9 @@ steps:
           environment:
             - GCP_CREDS
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: gcp fedora tiered
     key: gcp-up-fedora-tiered
@@ -240,7 +283,9 @@ steps:
             - GCP_CREDS
             - REDPANDA_LICENSE
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: unstable aws fedora tiered
     key: aws-us-fedora-tiered
@@ -261,7 +306,9 @@ steps:
             - REDPANDA_LICENSE
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: unstable aws fedora tiered large
     key: aws-us-fedora-ts-large
@@ -282,7 +329,9 @@ steps:
             - REDPANDA_LICENSE
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: unstable aws ubuntu tiered
     key: aws-us-ubuntu-tiered
@@ -303,7 +352,9 @@ steps:
             - REDPANDA_LICENSE
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
   - label: unstable aws ubuntu tiered large
     key: aws-us-ubuntu-ts-large
@@ -324,7 +375,9 @@ steps:
             - REDPANDA_LICENSE
             - AWS_DEFAULT_REGION
             - BASELINE_COLLECTION_REF
-            - CANDIDATE_COLLECTION_REF
+            # TEMP (DO NOT MERGE): the aws-sm secret exports git+...,main into the
+            # job env AFTER yaml env applies; only an in-container pin wins
+            - CANDIDATE_COLLECTION_REF=git+https://github.com/redpanda-data/redpanda-ansible-collection.git,collection-hardening
             - REDPANDA_VERSION
 
   - label: cleanup aws resources
